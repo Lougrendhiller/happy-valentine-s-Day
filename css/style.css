@@ -1,0 +1,223 @@
+  /* =========================
+    RESET + BASE
+    ========================= */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  /* =========================
+    BODY : Fond romantique et doux
+    ========================= */
+body {
+  height: 100vh;
+  /* Soft pink gradient background */
+  background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #5c2a2a; /* Darker text for contrast on light background */
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+
+
+  /* =========================
+    CONTAINER PRINCIPAL
+    ========================= */
+  .container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* =========================
+    TITRE
+    ========================= */
+  h1 {
+    margin-bottom: 20px;
+    font-size: 2.2rem;
+    color: #d63384; /* Deep pink */
+    text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+  }
+
+  /* =========================
+    GALERIE (IMAGES + VIDEO)
+    ========================= */
+  .gallery {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+
+  .gallery img,
+  .gallery video {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: zoom-in; /* Change cursor to indicate zoom */
+  }
+
+  .gallery img:hover,
+  .gallery video:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 105, 180, 0.6);
+  }
+
+  /* =========================
+    ENVELOPPE ANIMÉE
+    ========================= */
+  .envelope {
+    font-size: 120px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .envelope:hover {
+    transform: scale(1.1);
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+  }
+
+  .hint {
+    margin-top: 15px;
+    opacity: 0.8;
+    color: #7f4f5e;
+  }
+
+  /* =========================
+    BOUTONS
+    ========================= */
+  button {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff6b81; /* Soft red/pink */
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 107, 129, 0.4);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: #ff4757;
+    box-shadow: 0 6px 20px rgba(255, 107, 129, 0.6);
+  }
+
+  /* =========================
+    CLASSES UTILITAIRES
+    ========================= */
+  .hidden {
+    display: none;
+  }
+
+  /* =========================
+    ANIMATION DES CŒURS
+    ========================= */
+  .heart {
+    position: absolute;
+    top: -20px;
+    font-size: 20px;
+    color: #ff6b81;
+    animation: fall linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* =========================
+    BOÎTE DE LETTRE (TEXTE)
+    ========================= */
+  .letter-box {
+    max-width: 700px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.85); /* Semi-transparent white */
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(255, 154, 158, 0.3);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #5c2a2a;
+    white-space: pre-wrap;
+    margin-bottom: 20px;
+  }
+
+  /* =========================
+    ANIMATION APPARITION
+    ========================= */
+  .show {
+    display: inline-block;
+    animation: fadeInUp 0.8s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* =========================
+    LIGHTBOX / ZOOM
+    ========================= */
+  .lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    cursor: zoom-out;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .lightbox.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  .lightbox-content {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(255, 105, 180, 0.5);
+    object-fit: contain;
+  }

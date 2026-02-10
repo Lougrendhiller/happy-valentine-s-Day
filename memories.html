@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nos souvenirs 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <h1>Nos souvenirs ❤️</h1>
+
+    <div class="gallery">
+      <!-- Images -->
+      <img src="assets/keren.jpeg" alt="Souvenir 1">
+      <img src="assets/keren2.jpeg" alt="Souvenir 2">
+
+      <!-- Vidéo (lecture automatique, en boucle, sans image avant) -->
+      <video class="gallery-item" autoplay muted loop playsinline>
+        <source src="assets/keren6.mp4" type="video/mp4">
+        Ton navigateur ne supporte pas la vidéo.
+      </video>
+
+      <video class="gallery-item" autoplay muted loop playsinline>
+        <source src="assets/keren3.mp4" type="video/mp4">
+        Ton navigateur ne supporte pas la vidéo.
+      </video>
+
+      <video class="gallery-item" autoplay muted loop playsinline>
+        <source src="assets/keren4.mp4" type="video/mp4">
+        Ton navigateur ne supporte pas la vidéo.
+      </video>
+
+      <video class="gallery-item" autoplay muted loop playsinline>
+        <source src="assets/keren5.mp4" type="video/mp4">
+        Ton navigateur ne supporte pas la vidéo.
+      </video>
+    </div>
+
+    <button id="finalBtn">Un dernier message 💌</button>
+  </div>
+
+  <script>
+    const finalBtn = document.getElementById("finalBtn");
+    finalBtn.addEventListener("click", () => {
+      window.location.href = "final.html";
+    });
+
+    /* =========================
+      LIGHTBOX (ZOOM)
+      ========================= */
+    // Créer la lightbox si elle n'existe pas
+    const lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    // Contenu image ou video
+    const lightboxImg = document.createElement("img");
+    const lightboxVideo = document.createElement("video");
+    
+    // Config vidéo
+    lightboxVideo.controls = true;
+    lightboxVideo.autoplay = true;
+
+    // Ajouter le conteneur au body
+    document.body.appendChild(lightbox);
+
+    // Fonction pour fermer
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("active");
+      setTimeout(() => {
+        lightbox.style.display = "none";
+        lightbox.innerHTML = ""; // Vider pour arrêter les vidéos
+      }, 300);
+    });
+
+    // Sélectionner les éléments
+    const items = document.querySelectorAll(".gallery img, .gallery video");
+
+    items.forEach(item => {
+      item.addEventListener("click", e => {
+        e.stopPropagation(); // Évite de fermer tout de suite
+
+        // Nettoyer ancienne lightbox
+        lightbox.innerHTML = "";
+        lightbox.style.display = "flex";
+        
+        // Petit délai pour l'animation CSS
+        setTimeout(() => {
+          lightbox.classList.add("active");
+        }, 10);
+
+        if (item.tagName === "IMG") {
+          const img = document.createElement("img");
+          img.src = item.src;
+          img.className = "lightbox-content";
+          lightbox.appendChild(img);
+        } else if (item.tagName === "VIDEO") {
+          const video = document.createElement("video");
+          // Récupérer la source
+          const source = item.querySelector("source").src;
+          video.src = source;
+          video.className = "lightbox-content";
+          video.controls = true;
+          video.autoplay = true;
+          lightbox.appendChild(video);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

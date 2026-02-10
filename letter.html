@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ma lettre pour Mon chou à la crème 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+
+  <!-- Musique de fond romantique -->
+  <audio id="bg-music" autoplay="autoplay">
+    <source src="https://orangefreesounds.com/wp-content/uploads/2023/02/Romantic-background-music-intro.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>Pour toi, Mon chou à la crème ❤️</h1>
+
+    <div class="letter-box">
+      <p id="typewriter"></p>
+    </div>
+
+    <button id="memoriesBtn" class="hidden">Voir nos souvenirs 📸</button>
+  </div>
+
+  <script>
+    const text = `Mon chou à la crème fraiche,
+
+Aujourd’hui, pour la Saint-Valentin, je voulais simplement t’écrire quelques mots pour te dire ce que je ressens.
+
+Même si la distance nous sépare, sache que tu es toujours là dans mon cœur. 
+Chaque message de toi me fait sourire, chaque appel me rassure et m’apaise.
+
+Tu me manques souvent, un peu trop souvent d’ailleurs mais penser à toi me réchauffe. 
+J’aime ta voix, ta façon d’être, ta présence, même à des kilomètres. 
+Tu es ma chérie, mon calme, mon sourire à distance.
+
+Ce n’est pas toujours facile d’être loin, mais je crois en nous et je suis sûr qu’on ira loin.
+J’ai hâte du jour où je pourrai te serrer dans mes bras et te dire tout ça en face et te rappeler à quel point je t’aime. 
+En attendant, sache que je t’aime fort et que tu comptes énormément pour moi.
+
+Bonne Saint-Valentin mon chou à la crème fraîche ❤️
+Je t’embrasse très fort😘❤️
+
+— Mr R. ❤️`;
+
+    const target = document.getElementById("typewriter");
+    const button = document.getElementById("memoriesBtn");
+    let i = 0;
+    const speed = 30;
+
+    function typeWriter() {
+      if (i < text.length) {
+        target.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+      } else {
+        // Quand le texte est fini, on affiche le bouton
+        button.classList.remove("hidden");
+        button.classList.add("show");
+      }
+    }
+
+    window.addEventListener("load", typeWriter);
+
+    button.addEventListener("click", () => {
+      window.location.href = "memories.html";
+    });
+  </script>
+
+</body>
+</html>
